@@ -1,3 +1,6 @@
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
@@ -49,6 +52,20 @@ require("lazy").setup({
         },
     },
     {
+        'saecki/crates.nvim',
+        tag = 'stable',
+        config = function()
+            require('crates').setup {
+                lsp = {
+                    enabled = true,
+                    actions = true,
+                    completion = true,  -- aus, weil cmp das übernimmt
+                    hover = true,
+                },
+            }
+        end,
+    },
+    {
         "nvim-treesitter/nvim-treesitter",
         build = ":TSUpdate",
         config = function()
@@ -77,12 +94,10 @@ require("lazy").setup({
 
 -- Keybindings für LSP
 vim.keymap.set("n", "gd", vim.lsp.buf.definition)
-vim.keymap.set("n", "K", vim.lsp.buf.hover)
-vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
--- vim.keymap.set("n", "gr", vim.lsp.buf.references)
--- vim.keymap.set("n", "gi", vim.lsp.buf.implementation)
 vim.keymap.set("n", "gr", "<cmd>Telescope lsp_references<cr>")
 vim.keymap.set("n", "gi", "<cmd>Telescope lsp_implementations<cr>")
+vim.keymap.set("n", "K", vim.lsp.buf.hover)
+vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
 vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename)
 
 -- Diagnostics
