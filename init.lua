@@ -24,7 +24,6 @@ vim.opt.expandtab = true
 require("lazy").setup({
     { "mason-org/mason.nvim", opts = {} },
     { "mrcjkb/rustaceanvim", version = "^6", lazy = false },
-    { "mfussenegger/nvim-dap" },
     {
         "rcarriga/nvim-dap-ui",
         dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" },
@@ -99,6 +98,14 @@ vim.keymap.set("n", "gi", "<cmd>Telescope lsp_implementations<cr>")
 vim.keymap.set("n", "K", vim.lsp.buf.hover)
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
 vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename)
+-- Debugging DAP Keybindings
+vim.keymap.set("n", "<F5>", function() require("dap").continue() end)
+vim.keymap.set("n", "<F10>", function() require("dap").step_over() end)
+vim.keymap.set("n", "<F11>", function() require("dap").step_into() end)
+vim.keymap.set("n", "<S-F11>", function() require("dap").step_out() end)
+vim.keymap.set("n", "<leader>db", function() require("dap").toggle_breakpoint() end)
+vim.keymap.set("n", "<leader>dd", function() vim.cmd.RustLsp("debuggables") end)
+vim.keymap.set("n", "<leader>dr", function() vim.cmd.RustLsp("runnables") end)
 
 -- Diagnostics
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
@@ -108,7 +115,7 @@ vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
 vim.diagnostic.config({
     virtual_text = true,
     signs = true,
-    underline = true,
+    underline = false,
     float = { border = "rounded" },
 })
 
